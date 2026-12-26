@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L1 任务中心 · 监控台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="title-block">
+        <h1>L1 任务中心 · 监控台</h1>
+        <p class="subtitle">数据库是事实来源，SSE 仅作变更提醒；页面始终通过数据库快照还原最新状态。</p>
+      </div>
+      <div class="connection-wrap">
+        <span class="connection-label">实时连接</span>
+        <span id="connection-status" class="connection-badge connecting" role="status" aria-live="polite">正在连接…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="stats-section" aria-label="任务统计概览">
+        <div id="stats-cards" class="stats-grid">
+          <div class="stat-card" data-stat="total">
+            <div class="stat-label">总任务数</div>
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-note">数据库累计任务</div>
+          </div>
+          <div class="stat-card accent-pending" data-stat="pending_running">
+            <div class="stat-label">待办/执行中</div>
+            <div class="stat-value" id="stat-pending-running">0 / 0</div>
+            <div class="stat-note">排队待办 / 正在执行</div>
+          </div>
+          <div class="stat-card accent-retrying" data-stat="retrying">
+            <div class="stat-label">重试中</div>
+            <div class="stat-value" id="stat-retrying">0</div>
+            <div class="stat-note">等待退避后重试</div>
+          </div>
+          <div class="stat-card accent-succeeded" data-stat="succeeded">
+            <div class="stat-label">已成功</div>
+            <div class="stat-value" id="stat-succeeded">0</div>
+            <div class="stat-note">已办成任务</div>
+          </div>
+          <div class="stat-card accent-dead-letter" data-stat="dead_letter">
+            <div class="stat-label">死信隔离</div>
+            <div class="stat-value" id="stat-dead-letter">0</div>
+            <div class="stat-note">预算耗尽或永久失败</div>
+          </div>
+          <div class="stat-card accent-cancelled" data-stat="cancelled">
+            <div class="stat-label">已取消</div>
+            <div class="stat-value" id="stat-cancelled">0</div>
+            <div class="stat-note">人工主动取消</div>
+          </div>
+          <div class="stat-card accent-rate" data-stat="success_rate">
+            <div class="stat-label">成功率</div>
+            <div class="stat-value" id="stat-success-rate">—</div>
+            <div class="stat-note">成功 /（成功 + 死信）</div>
+          </div>
+        </div>
+        <div class="snapshot-meta">
+          <span id="attempts-summary">尝试总数 0 · 成功 0 · 失败 0 · 执行中 0</span>
+          <span class="meta-divider">|</span>
+          <span id="snapshot-time">尚未拉取数据库快照</span>
+        </div>
+      </section>
+
+      <section class="card create-card" aria-labelledby="create-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="create-heading">新建演示任务</h2>
+            <p class="section-desc">选择内置 Handler 与参数，服务自动附带幂等键并交给后台 Worker 执行。</p>
+          </div>
+        </div>
+        <form id="create-task-form" class="create-form">
+          <div class="field field-handler">
+            <label for="handler-select">Handler</label>
+            <select id="handler-select" name="handler">
+              <option value="builtin_ok">正常成功 builtin_ok</option>
+              <option value="flaky" selected>前两次失败后成功 flaky</option>
+              <option value="always_fail">持续失败进死信 always_fail</option>
+              <option value="permanent_fail">永久失败直接死信 permanent_fail</option>
+              <option value="slow">慢任务 slow</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priority-select">优先级（0-9）</label>
+            <select id="priority-select" name="priority">
+              <option value="0" selected>0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="max-attempts-input">最大尝试次数</label>
+            <input id="max-attempts-input" type="number" min="1" max="10" value="3">
+          </div>
+          <div class="field field-submit">
+            <button id="create-task-btn" type="submit">创建演示任务</button>
+          </div>
+        </form>
+        <div class="payload-preview">
+          <span>本次提交参数：</span>
+          <code id="payload-preview">{"fail_times": 2}</code>
+        </div>
+        <div id="action-message" class="action-message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card table-card" aria-labelledby="tasks-heading">
+        <div class="section-head table-toolbar">
+          <div>
+            <h2 id="tasks-heading">任务列表</h2>
+            <p class="section-desc">显示数据库任务快照（本页最多 100 条，新创建任务排在前面）；点击行可查看尝试历史。</p>
+          </div>
+          <button type="button" id="refresh-btn" class="secondary-btn">刷新快照</button>
+        </div>
+        <div class="table-wrap">
+          <table id="task-table">
+            <thead>
+              <tr>
+                <th>任务名称 / 幂等键</th>
+                <th>Handler</th>
+                <th>状态</th>
+                <th>优先级</th>
+                <th>尝试次数</th>
+                <th>最近错误摘要</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="task-tbody">
+              <tr class="empty-row">
+                <td colspan="7">正在加载任务快照…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card detail-card" aria-labelledby="detail-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="detail-heading">任务详情与尝试历史</h2>
+            <p class="section-desc">每次尝试的状态、耗时与错误原因均来自数据库尝试记录。</p>
+          </div>
+        </div>
+        <div id="task-detail">
+          <p class="empty-hint">点击任务行或「详情」按钮查看每次尝试的记录。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
