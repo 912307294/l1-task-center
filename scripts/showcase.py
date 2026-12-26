@@ -1,6 +1,6 @@
 """L1 任务中心成果可视化演示（面向非技术读者）。
 
-用法（在仓库根目录 E:\TraeArtifacts\l1-task-center 下）：
+用法（在仓库根目录 E:\\TraeArtifacts\\l1-task-center 下）：
     .venv\\Scripts\\python.exe scripts\\showcase.py --pytest-summary "114 passed in ..."
 
 本脚本所有场景均真实调用 app.store.TaskStore、app.policy.RetryPolicy 与 FakeClock，
