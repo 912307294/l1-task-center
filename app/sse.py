@@ -51,7 +51,7 @@ def event_to_dict(event: Event) -> dict[str, Any]:
 
 
 def format_sse_frame(seq: int, event_type: str, data: Any) -> str:
-    """生成标准 SSE 帧：id / event / data 三行，末尾空行（\n\n）分隔。
+    """生成标准 SSE 帧：id / event / data 三行，末尾空行（\\n\\n）分隔。
 
     data 使用 json.dumps(..., ensure_ascii=False) 保证非 ASCII 文本原样可读且单行无换行。
     """
