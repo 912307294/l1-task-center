@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-12-26T08:00:05.356404+00:00",
+  "all_passed": true,
+  "run_count": 3,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "tasks_per_run": 1000,
+  "workers": 4,
+  "runs": [
+    {
+      "seed": 11,
+      "tasks": 1000,
+      "worker_count": 4,
+      "write_effect": true,
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "sqlite_version": "3.49.1",
+      "cpu_count": 16,
+      "db_file": "E:\\TraeArtifacts\\l1-task-center\\_tmp\\load_demo\\load_seed_11.db",
+      "enqueue_duration_s": 7.022534700001415,
+      "run_duration_s": 24.262365299999146,
+      "total_duration_s": 31.404555200000686,
+      "throughput_tasks_per_s": 41.216096931820374,
+      "handler_calls": 1000,
+      "max_calls_per_task": 1,
+      "duplicate_handler_calls": 0,
+      "succeeded_tasks": 1000,
+      "attempts_total": 1000,
+      "effects_count": 1000,
+      "latency_ms": {
+        "p50": 15869.5,
+        "p95": 23499.25,
+        "p99": 24108.16,
+        "max": 24238.0
+      },
+      "handler_duration_ms": {
+        "p50": 22.076,
+        "p95": 78.19,
+        "p99": 123.016
+      },
+      "errors": {
+        "executor_failed": 0,
+        "timeouts": 0,
+        "stale_ignored": 0,
+        "infra_errors": 0,
+        "duplicate_tasks_in_db": 0
+      },
+      "passed": true
+    },
+    {
+      "seed": 22,
+      "tasks": 1000,
+      "worker_count": 4,
+      "write_effect": true,
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "sqlite_version": "3.49.1",
+      "cpu_count": 16,
+      "db_file": "E:\\TraeArtifacts\\l1-task-center\\_tmp\\load_demo\\load_seed_22.db",
+      "enqueue_duration_s": 7.016926399999647,
+      "run_duration_s": 24.943194600000425,
+      "total_duration_s": 32.07154570000057,
+      "throughput_tasks_per_s": 40.091095628944935,
+      "handler_calls": 1000,
+      "max_calls_per_task": 1,
+      "duplicate_handler_calls": 0,
+      "succeeded_tasks": 1000,
+      "attempts_total": 1000,
+      "effects_count": 1000,
+      "latency_ms": {
+        "p50": 16216.0,
+        "p95": 24387.85,
+        "p99": 25045.01,
+        "max": 25113.0
+      },
+      "handler_duration_ms": {
+        "p50": 22.733,
+        "p95": 82.127,
+        "p99": 129.068
+      },
+      "errors": {
+        "executor_failed": 0,
+        "timeouts": 0,
+        "stale_ignored": 0,
+        "infra_errors": 0,
+        "duplicate_tasks_in_db": 0
+      },
+      "passed": true
+    },
+    {
+      "seed": 33,
+      "tasks": 1000,
+      "worker_count": 4,
+      "write_effect": true,
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "sqlite_version": "3.49.1",
+      "cpu_count": 16,
+      "db_file": "E:\\TraeArtifacts\\l1-task-center\\_tmp\\load_demo\\load_seed_33.db",
+      "enqueue_duration_s": 7.114681999999448,
+      "run_duration_s": 24.1759947999999,
+      "total_duration_s": 31.374997700000677,
+      "throughput_tasks_per_s": 41.363344436192726,
+      "handler_calls": 1000,
+      "max_calls_per_task": 1,
+      "duplicate_handler_calls": 0,
+      "succeeded_tasks": 1000,
+      "attempts_total": 1000,
+      "effects_count": 1000,
+      "latency_ms": {
+        "p50": 15631.0,
+        "p95": 23584.05,
+        "p99": 24160.04,
+        "max": 24256.0
+      },
+      "handler_duration_ms": {
+        "p50": 21.914,
+        "p95": 76.815,
+        "p99": 95.507
+      },
+      "errors": {
+        "executor_failed": 0,
+        "timeouts": 0,
+        "stale_ignored": 0,
+        "infra_errors": 0,
+        "duplicate_tasks_in_db": 0
+      },
+      "passed": true
+    }
+  ]
+}
