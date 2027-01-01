@@ -1,0 +1,364 @@
+{
+  "generated_at": "2026-12-26T07:27:27.123225+00:00",
+  "environment": {
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "sqlite_version": "3.49.1",
+    "cpu_count": 16
+  },
+  "config": {
+    "tasks": 400,
+    "seeds": [
+      101,
+      202
+    ],
+    "modes": [
+      "light",
+      "io_wait"
+    ],
+    "worker_counts": [
+      1,
+      4
+    ],
+    "io_delay_ms": 20
+  },
+  "all_correctness_passed": true,
+  "comparisons": [
+    {
+      "handler_mode": "light",
+      "worker_count": 1,
+      "runs": 2,
+      "avg_run_duration_s": 21.972685,
+      "avg_throughput_tasks_per_s": 18.208,
+      "avg_latency_p50_ms": 12467.25,
+      "avg_latency_p95_ms": 21225.325
+    },
+    {
+      "handler_mode": "light",
+      "worker_count": 4,
+      "runs": 2,
+      "avg_run_duration_s": 7.053203,
+      "avg_throughput_tasks_per_s": 56.727,
+      "avg_latency_p50_ms": 5054.5,
+      "avg_latency_p95_ms": 6932.975
+    },
+    {
+      "handler_mode": "io_wait",
+      "worker_count": 1,
+      "runs": 2,
+      "avg_run_duration_s": 29.516915,
+      "avg_throughput_tasks_per_s": 13.552,
+      "avg_latency_p50_ms": 16099.5,
+      "avg_latency_p95_ms": 28235.225
+    },
+    {
+      "handler_mode": "io_wait",
+      "worker_count": 4,
+      "runs": 2,
+      "avg_run_duration_s": 7.984406,
+      "avg_throughput_tasks_per_s": 50.098,
+      "avg_latency_p50_ms": 5671.25,
+      "avg_latency_p95_ms": 7945.175
+    }
+  ],
+  "comparisons_by_mode": {
+    "light": {
+      "speedup_4_vs_1": 3.116,
+      "explanation_note": "测量仅为本机观察，不构成通用吞吐承诺"
+    },
+    "io_wait": {
+      "speedup_4_vs_1": 3.697,
+      "explanation_note": "测量仅为本机观察，不构成通用吞吐承诺"
+    }
+  },
+  "runs": [
+    {
+      "worker_count": 1,
+      "handler_mode": "light",
+      "io_delay_ms": 20,
+      "tasks": 400,
+      "seed": 101,
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "sqlite_version": "3.49.1",
+      "cpu_count": 16,
+      "enqueue_duration_s": 3.028988,
+      "run_duration_s": 21.669491,
+      "total_duration_s": 24.786444,
+      "throughput_tasks_per_s": 18.459,
+      "succeeded_tasks": 400,
+      "handler_calls": 400,
+      "max_calls_per_task": 1,
+      "latency_ms": {
+        "p50": 12269.0,
+        "p95": 20919.35,
+        "p99": 21597.32,
+        "max": 21684.0
+      },
+      "handler_duration_ms": {
+        "p50": 0.013,
+        "p95": 0.02,
+        "p99": 0.03
+      },
+      "errors": {
+        "failed": 0,
+        "timeouts": 0,
+        "stale_ignored": 0,
+        "infra_errors": 0
+      },
+      "correctness_passed": true
+    },
+    {
+      "worker_count": 4,
+      "handler_mode": "light",
+      "io_delay_ms": 20,
+      "tasks": 400,
+      "seed": 101,
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "sqlite_version": "3.49.1",
+      "cpu_count": 16,
+      "enqueue_duration_s": 2.991289,
+      "run_duration_s": 7.171003,
+      "total_duration_s": 10.24677,
+      "throughput_tasks_per_s": 55.78,
+      "succeeded_tasks": 400,
+      "handler_calls": 400,
+      "max_calls_per_task": 1,
+      "latency_ms": {
+        "p50": 5031.5,
+        "p95": 7020.45,
+        "p99": 7130.15,
+        "max": 7252.0
+      },
+      "handler_duration_ms": {
+        "p50": 0.017,
+        "p95": 0.077,
+        "p99": 0.085
+      },
+      "errors": {
+        "failed": 0,
+        "timeouts": 0,
+        "stale_ignored": 0,
+        "infra_errors": 0
+      },
+      "correctness_passed": true
+    },
+    {
+      "worker_count": 1,
+      "handler_mode": "light",
+      "io_delay_ms": 20,
+      "tasks": 400,
+      "seed": 202,
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "sqlite_version": "3.49.1",
+      "cpu_count": 16,
+      "enqueue_duration_s": 3.049683,
+      "run_duration_s": 22.275879,
+      "total_duration_s": 25.399022,
+      "throughput_tasks_per_s": 17.957,
+      "succeeded_tasks": 400,
+      "handler_calls": 400,
+      "max_calls_per_task": 1,
+      "latency_ms": {
+        "p50": 12665.5,
+        "p95": 21531.3,
+        "p99": 22191.36,
+        "max": 22268.0
+      },
+      "handler_duration_ms": {
+        "p50": 0.013,
+        "p95": 0.018,
+        "p99": 0.022
+      },
+      "errors": {
+        "failed": 0,
+        "timeouts": 0,
+        "stale_ignored": 0,
+        "infra_errors": 0
+      },
+      "correctness_passed": true
+    },
+    {
+      "worker_count": 4,
+      "handler_mode": "light",
+      "io_delay_ms": 20,
+      "tasks": 400,
+      "seed": 202,
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "sqlite_version": "3.49.1",
+      "cpu_count": 16,
+      "enqueue_duration_s": 2.975893,
+      "run_duration_s": 6.935403,
+      "total_duration_s": 9.986552,
+      "throughput_tasks_per_s": 57.675,
+      "succeeded_tasks": 400,
+      "handler_calls": 400,
+      "max_calls_per_task": 1,
+      "latency_ms": {
+        "p50": 5077.5,
+        "p95": 6845.5,
+        "p99": 6950.01,
+        "max": 7015.0
+      },
+      "handler_duration_ms": {
+        "p50": 0.017,
+        "p95": 0.078,
+        "p99": 0.097
+      },
+      "errors": {
+        "failed": 0,
+        "timeouts": 0,
+        "stale_ignored": 0,
+        "infra_errors": 0
+      },
+      "correctness_passed": true
+    },
+    {
+      "worker_count": 1,
+      "handler_mode": "io_wait",
+      "io_delay_ms": 20,
+      "tasks": 400,
+      "seed": 101,
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "sqlite_version": "3.49.1",
+      "cpu_count": 16,
+      "enqueue_duration_s": 3.016096,
+      "run_duration_s": 29.607233,
+      "total_duration_s": 32.696551,
+      "throughput_tasks_per_s": 13.51,
+      "succeeded_tasks": 400,
+      "handler_calls": 400,
+      "max_calls_per_task": 1,
+      "latency_ms": {
+        "p50": 16207.0,
+        "p95": 28260.75,
+        "p99": 29340.61,
+        "max": 29592.0
+      },
+      "handler_duration_ms": {
+        "p50": 20.594,
+        "p95": 25.179,
+        "p99": 28.644
+      },
+      "errors": {
+        "failed": 0,
+        "timeouts": 0,
+        "stale_ignored": 0,
+        "infra_errors": 0
+      },
+      "correctness_passed": true
+    },
+    {
+      "worker_count": 4,
+      "handler_mode": "io_wait",
+      "io_delay_ms": 20,
+      "tasks": 400,
+      "seed": 101,
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "sqlite_version": "3.49.1",
+      "cpu_count": 16,
+      "enqueue_duration_s": 3.143559,
+      "run_duration_s": 7.962465,
+      "total_duration_s": 11.186062,
+      "throughput_tasks_per_s": 50.236,
+      "succeeded_tasks": 400,
+      "handler_calls": 400,
+      "max_calls_per_task": 1,
+      "latency_ms": {
+        "p50": 5777.5,
+        "p95": 8021.3,
+        "p99": 8170.01,
+        "max": 8202.0
+      },
+      "handler_duration_ms": {
+        "p50": 14.201,
+        "p95": 21.783,
+        "p99": 27.833
+      },
+      "errors": {
+        "failed": 0,
+        "timeouts": 0,
+        "stale_ignored": 0,
+        "infra_errors": 0
+      },
+      "correctness_passed": true
+    },
+    {
+      "worker_count": 1,
+      "handler_mode": "io_wait",
+      "io_delay_ms": 20,
+      "tasks": 400,
+      "seed": 202,
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "sqlite_version": "3.49.1",
+      "cpu_count": 16,
+      "enqueue_duration_s": 2.959664,
+      "run_duration_s": 29.426597,
+      "total_duration_s": 32.455013,
+      "throughput_tasks_per_s": 13.593,
+      "succeeded_tasks": 400,
+      "handler_calls": 400,
+      "max_calls_per_task": 1,
+      "latency_ms": {
+        "p50": 15992.0,
+        "p95": 28209.7,
+        "p99": 29251.61,
+        "max": 29384.0
+      },
+      "handler_duration_ms": {
+        "p50": 21.02,
+        "p95": 25.218,
+        "p99": 28.672
+      },
+      "errors": {
+        "failed": 0,
+        "timeouts": 0,
+        "stale_ignored": 0,
+        "infra_errors": 0
+      },
+      "correctness_passed": true
+    },
+    {
+      "worker_count": 4,
+      "handler_mode": "io_wait",
+      "io_delay_ms": 20,
+      "tasks": 400,
+      "seed": 202,
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "sqlite_version": "3.49.1",
+      "cpu_count": 16,
+      "enqueue_duration_s": 2.992629,
+      "run_duration_s": 8.006347,
+      "total_duration_s": 11.072547,
+      "throughput_tasks_per_s": 49.96,
+      "succeeded_tasks": 400,
+      "handler_calls": 400,
+      "max_calls_per_task": 1,
+      "latency_ms": {
+        "p50": 5565.0,
+        "p95": 7869.05,
+        "p99": 7957.03,
+        "max": 7978.0
+      },
+      "handler_duration_ms": {
+        "p50": 13.812,
+        "p95": 23.713,
+        "p99": 28.791
+      },
+      "errors": {
+        "failed": 0,
+        "timeouts": 0,
+        "stale_ignored": 0,
+        "infra_errors": 0
+      },
+      "correctness_passed": true
+    }
+  ]
+}
